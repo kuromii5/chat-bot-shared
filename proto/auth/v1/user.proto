@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package auth.v1;
+
+option go_package = "github.com/kuromii5/chat-bot-shared/proto/auth/v1;authv1";
+
+service UserService {
+  rpc GetPreferences(GetPreferencesRequest) returns (GetPreferencesResponse);
+}
+
+message GetPreferencesRequest {
+  string user_id = 1;
+}
+
+message GetPreferencesResponse {
+  string email = 1;
+  bool email_notifications_enabled = 2;
+}
